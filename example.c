@@ -4,28 +4,25 @@
 
 #include "chacha20.h"
 
-void hexdump(const uint8_t* bytes, size_t len) {
-  for (size_t i = 0; i < len; i++) {
+void rand_fill_bytes(u8* buf, usize len) {
+  for (usize i = 0; i < len; i++) {
+    buf[i] = rand();
+  }
+}
+
+void hexdump(const u8* bytes, usize len) {
+  for (usize i = 0; i < len; i++) {
     printf("%02x ", bytes[i]);
   }
   putchar('\n');
 }
 
 int main() {
-  u8 key[32] = {
-    // clang-format off
-    0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
-    0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f,
-    0x10, 0x11, 0x12, 0x13, 0x14, 0x15, 0x16, 0x17,
-    0x18, 0x19, 0x1a, 0x1b, 0x1c, 0x1d, 0x1e, 0x1f,
-  };  // clang-format on
+  u8 key[32];
+  rand_fill_bytes(key, 32);
 
-  u8 nonce[12] = {
-    // clang-format off
-    0x00, 0x01, 0x02, 0x03,
-    0x04, 0x05, 0x06, 0x07,
-    0x08, 0x09, 0x0a, 0x0b,
-  };  // clang-format on
+  u8 nonce[12];
+  rand_fill_bytes(nonce, 12);
 
   u32 counter = 1;
 
